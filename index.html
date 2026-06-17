@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Kit — Dongfeng EV | China Trucks (Thailand)</title>
+<style>
+  :root{
+    --bg:#fff; --bg2:#f5f5f7; --ink:#1d1d1f; --sub:#6e6e73;
+    --line:#d2d2d7; --blue:#0071e3; --green:#1a8754; --dark:#161617;
+    --radius:20px; --shadow:0 4px 24px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","Helvetica Neue","Sukhumvit Set","Noto Sans Thai",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* nav / tabs */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+  nav .in{max-width:1080px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  nav .brand{font-weight:700;font-size:16px;letter-spacing:-.3px}
+  .tabs{display:flex;gap:6px;background:var(--bg2);padding:4px;border-radius:980px}
+  .tabs button{border:none;background:none;font-family:inherit;font-size:14px;font-weight:600;color:var(--sub);padding:8px 18px;border-radius:980px;cursor:pointer;transition:.2s;white-space:nowrap}
+  .tabs button.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  @media(max-width:680px){nav .brand{display:none}.tabs{width:100%;justify-content:space-between}.tabs button{padding:8px 12px;font-size:13px}}
+
+  .panel{display:none}
+  .panel.active{display:block}
+
+  /* home tool cards */
+  .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:10px 0 40px}
+  @media(max-width:880px){.tools{grid-template-columns:1fr}}
+  .tool{display:flex;flex-direction:column;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);transition:.25s;cursor:pointer;font-family:inherit}
+  .tool:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,0,0,.12)}
+  .tool .ic{width:52px;height:52px;border-radius:14px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:18px}
+  .tool h3{font-size:21px;font-weight:700;letter-spacing:-.4px;margin-bottom:8px}
+  .tool p{font-size:15px;color:var(--sub);flex:1;line-height:1.6}
+  .tool .go{margin-top:18px;color:var(--blue);font-size:15px;font-weight:600}
+  .tool .go:after{content:" ›"}
+
+  /* hero */
+  .hero{text-align:center;padding:70px 24px 40px}
+  .eyebrow{color:var(--blue);font-size:14px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+  .hero h1{font-size:48px;font-weight:700;letter-spacing:-1.4px;margin:12px 0 14px;line-height:1.05}
+  .hero p{font-size:19px;color:var(--sub);max-width:600px;margin:0 auto}
+  @media(max-width:680px){.hero h1{font-size:34px}}
+
+  /* shared form */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:10px 0 60px}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+  .card h2{font-size:13px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--sub);margin-bottom:22px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:15px;font-weight:500;margin-bottom:7px}
+  .field .hint{color:var(--sub);font-weight:400;font-size:13px}
+  .field input,.field select{width:100%;font-size:17px;font-family:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fbfbfd;color:var(--ink);transition:.2s;-webkit-appearance:none;appearance:none}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,113,227,.12);background:#fff}
+  .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236e6e73' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+
+  .rng{display:flex;align-items:center;gap:13px}
+  .rng input[type=range]{flex:1;-webkit-appearance:none;height:6px;border-radius:980px;background:var(--line)}
+  .rng input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid #ccc;box-shadow:0 2px 6px rgba(0,0,0,.2);cursor:pointer}
+  .rng .rv{width:72px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+
+  /* result blocks */
+  .rhero{border-radius:var(--radius);padding:28px;text-align:center;margin-bottom:18px}
+  .rhero.green{background:linear-gradient(180deg,#f5fbf7,#eafaf1);border:1px solid #cdeedd}
+  .rhero.blue{background:linear-gradient(180deg,#f0f6ff,#e7f1ff);border:1px solid #cfe1fb}
+  .rhero .lbl{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+  .rhero.green .lbl{color:var(--green)} .rhero.blue .lbl{color:var(--blue)}
+  .rhero .big{font-size:48px;font-weight:700;letter-spacing:-1px;margin:5px 0;line-height:1}
+  .rhero.green .big{color:var(--green)} .rhero.blue .big{color:var(--blue)}
+  .rhero .sub{font-size:14px;color:var(--sub)}
+  .mrow{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px}
+  .m{background:var(--bg2);border-radius:15px;padding:17px}
+  .m .l{font-size:13px;color:var(--sub);margin-bottom:5px}
+  .m .v{font-size:24px;font-weight:700;letter-spacing:-.5px}
+  .m .v.green{color:var(--green)} .m .v.blue{color:var(--blue)}
+  .net{background:#e9f7ef;border:1px solid #cdeedd;border-radius:15px;padding:18px;text-align:center;margin-top:4px}
+  .net .l{font-size:14px;color:var(--green);font-weight:600}
+  .net .v{font-size:32px;font-weight:700;color:var(--green);letter-spacing:-.8px;margin-top:3px}
+  .net small{display:block;color:var(--sub);font-weight:400;font-size:13px;margin-top:4px}
+
+  .bars{margin:20px 0 4px}
+  .bar-item{margin-bottom:15px}
+  .bar-top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+  .bar-track{height:18px;background:var(--bg2);border-radius:980px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:980px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+  .bar-fill.diesel{background:#86868b}
+  .bar-fill.ev{background:linear-gradient(90deg,#1a8754,#34c759)}
+  .note{font-size:13px;color:var(--sub);text-align:center;margin-top:8px;line-height:1.6}
+
+  .section{padding:0 0 70px}
+  .section h3{font-size:28px;font-weight:700;letter-spacing:-.5px;text-align:center;margin-bottom:6px}
+  .section .lead{text-align:center;color:var(--sub);font-size:17px;margin-bottom:30px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  th,td{padding:15px 18px;text-align:left;font-size:15px;border-bottom:1px solid var(--line)}
+  th{background:var(--bg2);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.3px;color:var(--sub)}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+
+  /* financing pkg cards */
+  .pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:6px 0 50px}
+  @media(max-width:880px){.pkgs{grid-template-columns:1fr}}
+  .pkg{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column}
+  .pkg.featured{border:2px solid var(--blue);box-shadow:0 12px 40px rgba(0,113,227,.16)}
+  .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:12px;font-weight:600;padding:6px 16px;border-radius:980px}
+  .pkg h4{font-size:22px;font-weight:700;letter-spacing:-.5px}
+  .pkg .who{color:var(--sub);font-size:14px;margin:6px 0 18px;min-height:38px}
+  .pkg .pr{font-size:14px;color:var(--sub)}
+  .pkg .pr b{display:block;font-size:34px;font-weight:700;color:var(--ink);letter-spacing:-1px;line-height:1.1;margin-top:3px}
+  .pkg .pr b span{font-size:15px;font-weight:500;color:var(--sub)}
+  .pkg ul{list-style:none;margin:20px 0;padding:0;flex:1}
+  .pkg li{display:flex;gap:10px;font-size:14px;padding:8px 0;border-bottom:1px solid #f0f0f2}
+  .pkg li:last-child{border-bottom:none}
+  .ck{color:var(--green);font-weight:700;flex-shrink:0}
+  .pkg .ft{font-size:13px;color:var(--sub);text-align:center;padding-top:6px}
+
+  /* extras */
+  .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:880px){.feat{grid-template-columns:1fr}}
+  .fcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .fcard .ic{width:44px;height:44px;border-radius:12px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:14px}
+  .fcard h5{font-size:17px;font-weight:600;margin-bottom:7px}
+  .fcard p{font-size:14px;color:var(--sub);line-height:1.6}
+
+  /* ROI */
+  .roi-ctrl{background:var(--bg2);border-radius:var(--radius);padding:22px 24px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:28px}
+  .roi-ctrl .cf{display:flex;flex-direction:column;gap:4px}
+  .roi-ctrl label{font-size:11px;color:var(--sub);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+  .roi-ctrl input,.roi-ctrl select{font-size:14px;font-family:inherit;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+  .roi-ctrl input:focus,.roi-ctrl select:focus{outline:none;border-color:var(--blue)}
+  .btn{background:var(--blue);color:#fff;border:none;border-radius:980px;padding:11px 22px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
+  .btn:hover{background:#0064c8}
+
+  .doc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .cover{background:linear-gradient(150deg,#1d1d1f,#3a3a3c);color:#fff;padding:54px 50px}
+  @media(max-width:680px){.cover{padding:34px 26px}}
+  .cover .bd{font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:#a1a1a6;font-weight:600}
+  .cover h2{font-size:38px;font-weight:700;letter-spacing:-1px;line-height:1.1;margin:14px 0 8px;color:#fff}
+  .cover .for{font-size:18px;color:#e8e8ed}
+  .cover .for b{color:#fff;font-weight:600}
+  .cover .meta{margin-top:34px;display:flex;gap:42px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.15);padding-top:22px}
+  .cover .meta .k{font-size:12px;color:#a1a1a6;text-transform:uppercase}
+  .cover .meta .v{font-size:20px;font-weight:600;margin-top:3px}
+  .docbody{padding:46px 50px}
+  @media(max-width:680px){.docbody{padding:32px 26px}}
+  .rsec{margin-bottom:44px}
+  .rsec .kick{font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--blue);margin-bottom:9px}
+  .rsec h3{font-size:24px;font-weight:700;letter-spacing:-.5px;margin-bottom:14px;text-align:left}
+  .rsec p{font-size:16px;color:#333;line-height:1.7}
+  .headline{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+  @media(max-width:680px){.headline{grid-template-columns:1fr}}
+  .hc{background:var(--bg2);border-radius:16px;padding:24px;text-align:center}
+  .hc.green{background:#e9f7ef}
+  .hc .hv{font-size:34px;font-weight:700;letter-spacing:-1px;line-height:1}
+  .hc.green .hv{color:var(--green)} .hc.blue .hv{color:var(--blue)}
+  .hc .hl{font-size:13px;color:var(--sub);margin-top:7px}
+  .proj-row{display:flex;align-items:center;gap:14px;margin-bottom:11px}
+  .proj-row .yl{width:58px;font-size:14px;color:var(--sub);font-weight:600}
+  .proj-row .track{flex:1;background:var(--bg2);border-radius:980px;height:28px;overflow:hidden}
+  .proj-row .fill{height:100%;border-radius:980px;background:linear-gradient(90deg,#1a8754,#34c759);display:flex;align-items:center;justify-content:flex-end;padding-right:11px;color:#fff;font-size:13px;font-weight:600;transition:width .6s}
+  .proj-row .fill.neg{background:linear-gradient(90deg,#86868b,#aeaeb2)}
+  .speclist{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+  @media(max-width:680px){.speclist{grid-template-columns:1fr}}
+  .speclist .r{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .speclist .r span:first-child{color:var(--sub)}
+  .speclist .r span:last-child{font-weight:600}
+  tr.total td{font-weight:700;border-top:2px solid var(--ink);font-size:16px}
+  tr.total td.pos{color:var(--green)}
+  .steps{counter-reset:s;list-style:none}
+  .steps li{counter-increment:s;position:relative;padding:13px 0 13px 48px;border-bottom:1px solid var(--line);font-size:16px}
+  .steps li:before{content:counter(s);position:absolute;left:0;top:11px;width:30px;height:30px;background:var(--ink);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+  .steps li b{display:block} .steps li small{color:var(--sub);font-size:14px}
+
+  footer{background:var(--dark);color:#a1a1a6;padding:40px 24px;text-align:center;font-size:13px;line-height:1.8;margin-top:30px}
+  footer .lg{color:#fff;font-weight:700;font-size:17px;letter-spacing:-.3px}
+
+  @media print{
+    nav,footer,.roi-ctrl{display:none!important}
+    body.print-roi .panel{display:none!important}
+    body.print-roi #panel-roi{display:block!important}
+    .doc{box-shadow:none;border:none}
+    .cover,.hc,.fill,.steps li:before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <button class="brand" data-tab="home" style="border:none;background:none;font-family:inherit;cursor:pointer">China Trucks · Sales Kit</button>
+  <div class="tabs">
+    <button data-tab="home" class="active">หน้าแรก</button>
+    <button data-tab="tco">TCO Calculator</button>
+    <button data-tab="fin">แพ็กเกจการเงิน</button>
+    <button data-tab="roi">ROI Proposal</button>
+  </div>
+</div></nav>
+
+<!-- ============ HOME ============ -->
+<section class="panel active" id="panel-home">
+  <div class="hero">
+    <div class="eyebrow">Dongfeng EV Commercial · Sales Enablement</div>
+    <h1>Sales Kit</h1>
+    <p>เครื่องมือปิดการขายรถบรรทุกไฟฟ้า Dongfeng เลือกเครื่องมือที่ต้องใช้ได้เลย</p>
+  </div>
+  <div class="wrap">
+    <div class="tools">
+      <button class="tool" data-tab="tco">
+        <div class="ic">📊</div>
+        <h3>TCO Calculator</h3>
+        <p>พิสูจน์ว่า EV ถูกกว่าดีเซลในระยะยาว คำนวณต้นทุน/กม. ประหยัด/ปี และจุดคุ้มทุนสด</p>
+        <span class="go">เปิดเครื่องมือ</span>
+      </button>
+      <button class="tool" data-tab="fin">
+        <div class="ic">💳</div>
+        <h3>แพ็กเกจการเงิน</h3>
+        <p>3 แพ็กเกจ + เครื่องคำนวณค่างวด แสดงภาระสุทธิหลังหักเงินประหยัดน้ำมัน</p>
+        <span class="go">เปิดเครื่องมือ</span>
+      </button>
+      <button class="tool" data-tab="roi">
+        <div class="ic">📄</div>
+        <h3>ROI Proposal</h3>
+        <p>สร้างใบเสนอเฉพาะลูกค้า ใส่ขนาดฟลีท+เส้นทาง บันทึกเป็น PDF ส่งได้ทันที</p>
+        <span class="go">เปิดเครื่องมือ</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TCO ============ -->
+<section class="panel" id="panel-tco">
+  <div class="hero">
+    <div class="eyebrow">Dongfeng EV · Total Cost of Ownership</div>
+    <h1>คำนวณต้นทุนที่แท้จริง</h1>
+    <p>รถ EV แพงกว่าตอนซื้อ แต่ถูกกว่ามากเมื่อใช้งานจริง พิสูจน์ด้วยตัวเลขของคุณเอง</p>
+  </div>
+  <div class="wrap">
+    <div class="grid">
+      <div class="card">
+        <h2>ข้อมูลการใช้งานของคุณ</h2>
+        <div class="field"><label>เลือกรุ่นรถ Dongfeng EV</label>
+          <select id="Amodel">
+            <option value="4190000|282|1.33">KL 6x4 หัวลาก — 282 kWh (4,190,000 ฿)</option>
+            <option value="4590000|350|1.33">KL 6x4 หัวลาก — 350 kWh (4,590,000 ฿)</option>
+            <option value="3390000|210|1.55">KR 210 EV Cargo 4x2 (3,390,000 ฿)</option>
+          </select></div>
+        <div class="field"><label>ราคารถ EV <span class="hint">(บาท)</span></label><input id="AevPrice" type="number" value="4190000"></div>
+        <div class="field"><label>ราคารถดีเซลที่เทียบ <span class="hint">(บาท)</span></label><input id="AdieselPrice" type="number" value="2700000"></div>
+        <div class="two">
+          <div class="field"><label>ระยะวิ่ง/วัน <span class="hint">(กม.)</span></label><input id="AkmDay" type="number" value="220"></div>
+          <div class="field"><label>วันทำงาน/ปี</label><input id="AdaysYr" type="number" value="300"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label>ราคาดีเซล <span class="hint">(฿/ลิตร)</span></label><input id="AdieselCost" type="number" value="32" step="0.5"></div>
+          <div class="field"><label>ดีเซล <span class="hint">(กม./ลิตร)</span></label><input id="AdieselKmL" type="number" value="2.8" step="0.1"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label>ค่าไฟชาร์จ <span class="hint">(฿/kWh)</span></label><input id="AelecCost" type="number" value="3.5" step="0.1"></div>
+          <div class="field"><label>EV <span class="hint">(กม./kWh)</span></label><input id="AevKmKwh" type="number" value="1.33" step="0.01"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label>ซ่อมบำรุงดีเซล <span class="hint">(฿/กม.)</span></label><input id="AdieselMaint" type="number" value="1.8" step="0.1"></div>
+          <div class="field"><label>ซ่อมบำรุง EV <span class="hint">(฿/กม.)</span></label><input id="AevMaint" type="number" value="0.7" step="0.1"></div>
+        </div>
+        <div class="field" style="margin-bottom:0"><label>อายุการใช้งาน <span class="hint">(ปี)</span></label><input id="Ayears" type="number" value="8"></div>
+      </div>
+
+      <div class="card" style="background:#fbfbfd">
+        <h2>ผลการคำนวณ</h2>
+        <div class="rhero green">
+          <div class="lbl">กำไรสุทธิตลอดอายุการใช้งาน</div>
+          <div class="big" id="AnetSave">฿0</div>
+          <div class="sub" id="AnetSub">เทียบกับการใช้รถดีเซล</div>
+        </div>
+        <div class="mrow">
+          <div class="m"><div class="l">จุดคุ้มทุน</div><div class="v blue" id="Apayback">0 ปี</div></div>
+          <div class="m"><div class="l">ประหยัด/ปี</div><div class="v green" id="AyrSave">฿0</div></div>
+        </div>
+        <div class="mrow">
+          <div class="m"><div class="l">ประหยัด/เดือน</div><div class="v green" id="AmoSave">฿0</div></div>
+          <div class="m"><div class="l">ส่วนต่างราคารถ</div><div class="v" id="Apremium">฿0</div></div>
+        </div>
+        <div class="bars">
+          <div class="bar-item"><div class="bar-top"><span>ต้นทุนรวมดีเซล/กม.</span><strong id="AdieselPerKm">฿0</strong></div><div class="bar-track"><div class="bar-fill diesel" id="AbarDiesel" style="width:100%"></div></div></div>
+          <div class="bar-item"><div class="bar-top"><span>ต้นทุนรวม EV/กม.</span><strong id="AevPerKm" style="color:var(--green)">฿0</strong></div><div class="bar-track"><div class="bar-fill ev" id="AbarEv" style="width:40%"></div></div></div>
+        </div>
+        <p class="note" id="AkmNote">ต้นทุน/กม. รวมค่าพลังงาน + ค่าซ่อมบำรุง</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <h3>รายละเอียดต้นทุนต่อกิโลเมตร</h3>
+      <p class="lead">ทุกบรรทัดอัปเดตตามข้อมูลที่กรอกด้านบน</p>
+      <table>
+        <thead><tr><th>รายการ</th><th class="num">รถดีเซล</th><th class="num">Dongfeng EV</th><th class="num">ส่วนต่าง</th></tr></thead>
+        <tbody>
+          <tr><td>ค่าพลังงาน/กม.</td><td class="num" id="At_de">–</td><td class="num" id="At_ee">–</td><td class="num" id="At_ed" style="color:var(--green)">–</td></tr>
+          <tr><td>ค่าซ่อมบำรุง/กม.</td><td class="num" id="At_dm">–</td><td class="num" id="At_em">–</td><td class="num" id="At_md" style="color:var(--green)">–</td></tr>
+          <tr><td><strong>รวมต้นทุน/กม.</strong></td><td class="num" id="At_dt">–</td><td class="num" id="At_et">–</td><td class="num" id="At_td" style="color:var(--green)">–</td></tr>
+          <tr><td>ต้นทุนเดินรถ/ปี</td><td class="num" id="At_dy">–</td><td class="num" id="At_ey">–</td><td class="num" id="At_yd" style="color:var(--green)">–</td></tr>
+        </tbody>
+      </table>
+      <p class="note" id="AkmYr" style="margin-top:14px">ระยะวิ่งรวม 0 กม./ปี</p>
+    </section>
+  </div>
+</section>
+
+<!-- ============ FINANCING ============ -->
+<section class="panel" id="panel-fin">
+  <div class="hero">
+    <div class="eyebrow">China Trucks · Financing Solutions</div>
+    <h1>เปลี่ยนเงินก้อนใหญ่<br>เป็นค่างวดที่จ่ายไหว</h1>
+    <p>เลือกแพ็กเกจที่เหมาะกับฟลีท เมื่อค่างวดต่อเดือนต่ำกว่าเงินที่ประหยัดจากค่าน้ำมัน</p>
+  </div>
+  <div class="wrap">
+    <div class="pkgs">
+      <div class="pkg">
+        <h4>Standard</h4>
+        <div class="who">เริ่มต้นเป็นเจ้าของ เหมาะกับผู้ซื้อ 1–2 คันแรก</div>
+        <div class="pr">เงินดาวน์เริ่มต้น<b>15%<span> ของราคารถ</span></b></div>
+        <ul>
+          <li><span class="ck">✓</span> ผ่อนสูงสุด 60 เดือน</li>
+          <li><span class="ck">✓</span> อนุมัติไว เอกสารนิติบุคคลมาตรฐาน</li>
+          <li><span class="ck">✓</span> ประกันภัยชั้น 1 ปีแรก</li>
+          <li><span class="ck">✓</span> รับประกันแบต 8 ปี/1 ล้านกม.</li>
+        </ul>
+        <div class="ft">ค่างวดตั้งต้น ~64,000 ฿/เดือน*</div>
+      </div>
+      <div class="pkg featured">
+        <div class="tag">แนะนำ</div>
+        <h4>Smart EV</h4>
+        <div class="who">สมดุลที่สุด สำหรับผู้ที่เปลี่ยนมาใช้ EV จริงจัง</div>
+        <div class="pr">เงินดาวน์เริ่มต้น<b>10%<span> ของราคารถ</span></b></div>
+        <ul>
+          <li><span class="ck">✓</span> ผ่อนสูงสุด 72 เดือน</li>
+          <li><span class="ck">✓</span> ดอกเบี้ยพิเศษ EV + Balloon payment</li>
+          <li><span class="ck">✓</span> ประกันภัยชั้น 1 + ประกันแบตเตอรี่</li>
+          <li><span class="ck">✓</span> ใช้แอป MarsGo บริหารฟลีทฟรี</li>
+          <li><span class="ck">✓</span> แพ็กเกจบำรุงรักษา 2 ปีแรก</li>
+        </ul>
+        <div class="ft">ค่างวดตั้งต้น ~57,000 ฿/เดือน*</div>
+      </div>
+      <div class="pkg">
+        <h4>Fleet</h4>
+        <div class="who">สำหรับการสั่งซื้อตั้งแต่ 5 คันขึ้นไป</div>
+        <div class="pr">เงื่อนไขพิเศษ<b>ต่อรองได้<span> ตามขนาดฟลีท</span></b></div>
+        <ul>
+          <li><span class="ck">✓</span> ส่วนลดราคาต่อคันแบบฟลีท</li>
+          <li><span class="ck">✓</span> วงเงินรวม + เทอมถึง 84 เดือน</li>
+          <li><span class="ck">✓</span> วางแผนติดตั้งที่ชาร์จ depot</li>
+          <li><span class="ck">✓</span> Mobile service + SLA uptime</li>
+          <li><span class="ck">✓</span> ผู้จัดการดูแลบัญชีเฉพาะ (KAM)</li>
+        </ul>
+        <div class="ft">ออกแบบแพ็กเกจเฉพาะราย</div>
+      </div>
+    </div>
+
+    <section class="section">
+      <h3>คำนวณค่างวดของคุณ</h3>
+      <p class="lead">ปรับเงื่อนไข เพื่อดูค่างวดจริง เทียบกับเงินที่ประหยัดได้</p>
+      <div class="grid" style="margin-bottom:0">
+        <div class="card">
+          <h2>เงื่อนไขสินเชื่อ</h2>
+          <div class="field"><label>รุ่นรถ / ราคา</label>
+            <select id="BfModel">
+              <option value="4190000">KL 6x4 — 282 kWh (4,190,000 ฿)</option>
+              <option value="4590000">KL 6x4 — 350 kWh (4,590,000 ฿)</option>
+              <option value="3390000">KR 210 EV Cargo (3,390,000 ฿)</option>
+            </select></div>
+          <div class="field"><label>จำนวนรถ</label><input id="Bunits" type="number" value="1" min="1"></div>
+          <div class="field"><label>เงินดาวน์ <span class="hint">(% ของราคารถ)</span></label><div class="rng"><input id="Bdown" type="range" min="5" max="40" value="10" step="1"><div class="rv" id="BdownV">10%</div></div></div>
+          <div class="field"><label>ระยะเวลาผ่อน <span class="hint">(เดือน)</span></label><div class="rng"><input id="Bterm" type="range" min="24" max="84" value="60" step="12"><div class="rv" id="BtermV">60</div></div></div>
+          <div class="field"><label>อัตราดอกเบี้ย <span class="hint">(% ต่อปี · flat)</span></label><div class="rng"><input id="Brate" type="range" min="2" max="7" value="3.5" step="0.1"><div class="rv" id="BrateV">3.5%</div></div></div>
+          <div class="field" style="margin-bottom:0"><label>ประหยัดน้ำมัน/คัน <span class="hint">(฿/เดือน · จาก TCO)</span></label><input id="BfuelSave" type="number" value="120000"></div>
+        </div>
+        <div class="card" style="background:#fbfbfd">
+          <h2>ผลการคำนวณ</h2>
+          <div class="rhero blue">
+            <div class="lbl">ค่างวดรวม/เดือน</div>
+            <div class="big" id="Bmonthly">฿0</div>
+            <div class="sub" id="BmonthlySub">สำหรับรถ 1 คัน</div>
+          </div>
+          <div class="mrow">
+            <div class="m"><div class="l">เงินดาวน์</div><div class="v" id="BdownAmt">฿0</div></div>
+            <div class="m"><div class="l">ยอดจัดไฟแนนซ์</div><div class="v" id="Bfinanced">฿0</div></div>
+          </div>
+          <div class="mrow">
+            <div class="m"><div class="l">ดอกเบี้ยรวม</div><div class="v" id="Binterest">฿0</div></div>
+            <div class="m"><div class="l">ยอดผ่อนทั้งหมด</div><div class="v" id="BtotalPay">฿0</div></div>
+          </div>
+          <div class="net">
+            <div class="l">ภาระสุทธิ/เดือน หลังหักเงินประหยัดน้ำมัน</div>
+            <div class="v" id="BnetMonthly">฿0</div>
+            <small id="BnetNote">ค่างวด − เงินประหยัดค่าน้ำมัน</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>มากกว่าสินเชื่อ</h3>
+      <p class="lead">เราจัดการเรื่องการเงิน ประกัน และความเสี่ยง ให้คุณโฟกัสที่การวิ่งงาน</p>
+      <div class="feat">
+        <div class="fcard"><div class="ic">🛡️</div><h5>ประกันภัยเฉพาะ EV</h5><p>เบี้ยประกันออกแบบสำหรับรถบรรทุกไฟฟ้า ครอบคลุมตัวรถและแบตเตอรี่ ลดภาระเบี้ยที่มักสูงในรถ EV</p></div>
+        <div class="fcard"><div class="ic">🔋</div><h5>รับประกันแบต 8 ปี</h5><p>รับประกันแบตเตอรี่ 8 ปี/1,000,000 กม. และมอเตอร์ 5 ปี/200,000 กม. ปกป้องมูลค่ารถระยะยาว</p></div>
+        <div class="fcard"><div class="ic">🤝</div><h5>Balloon Payment</h5><p>พักเงินต้นบางส่วนไปท้ายสัญญา เพื่อให้ค่างวดต่อเดือนต่ำลง เหมาะกับการบริหารกระแสเงินสด</p></div>
+        <div class="fcard"><div class="ic">⚡</div><h5>วางแผนที่ชาร์จ Depot</h5><p>สำหรับลูกค้าฟลีท ช่วยประเมินและวางแผนระบบชาร์จที่ศูนย์ ให้รถพร้อมวิ่งทุกเช้า</p></div>
+        <div class="fcard"><div class="ic">📊</div><h5>คำนวณ TCO ก่อนตัดสินใจ</h5><p>ทีมงานช่วยทำตัวเลขต้นทุนรวมบนเส้นทางจริงของคุณ ก่อนเซ็นสัญญา เห็นจุดคุ้มทุนชัดเจน</p></div>
+        <div class="fcard"><div class="ic">📱</div><h5>MarsGo Fleet App</h5><p>ติดตามสถานะรถ วิเคราะห์การใช้พลังงาน และวางแผนเส้นทาง ในแอปเดียว</p></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ ROI ============ -->
+<section class="panel" id="panel-roi">
+  <div class="hero">
+    <div class="eyebrow">Investment Proposal</div>
+    <h1>สร้างใบเสนอ ROI</h1>
+    <p>ปรับข้อมูลด้านล่างให้ตรงกับลูกค้า แล้วบันทึกเป็น PDF ส่งได้ทันที</p>
+  </div>
+  <div class="wrap">
+    <div class="roi-ctrl">
+      <div class="cf"><label>ชื่อลูกค้า</label><input id="Ccust" value="บริษัท ตัวอย่างขนส่ง จำกัด" style="width:200px"></div>
+      <div class="cf"><label>รุ่นรถ</label>
+        <select id="Cmodel">
+          <option value="4190000|282">KL 6x4 · 282 kWh</option>
+          <option value="4590000|350">KL 6x4 · 350 kWh</option>
+          <option value="3390000|210">KR 210 EV Cargo</option>
+        </select></div>
+      <div class="cf"><label>จำนวนรถ</label><input id="Cunits" type="number" value="10" style="width:80px"></div>
+      <div class="cf"><label>กม./วัน</label><input id="CkmDay" type="number" value="220" style="width:80px"></div>
+      <div class="cf"><label>วัน/ปี</label><input id="CdaysYr" type="number" value="300" style="width:70px"></div>
+      <div class="cf"><label>ดีเซล ฿/ล.</label><input id="CdCost" type="number" value="32" style="width:80px"></div>
+      <div class="cf"><label>ดีเซล กม./ล.</label><input id="CdKmL" type="number" value="2.8" style="width:80px"></div>
+      <div class="cf"><label>ค่าไฟ ฿/kWh</label><input id="CeCost" type="number" value="3.5" style="width:80px"></div>
+      <button class="btn" id="CprintBtn">บันทึก PDF / พิมพ์</button>
+    </div>
+
+    <div class="doc">
+      <div class="cover">
+        <div class="bd">China Trucks · Dongfeng EV Commercial</div>
+        <h2>ข้อเสนอการลงทุน<br>เปลี่ยนฟลีทสู่พลังงานไฟฟ้า</h2>
+        <div class="for">จัดทำเพื่อ <b id="Cc_cust">บริษัท ตัวอย่างขนส่ง จำกัด</b></div>
+        <div class="meta">
+          <div><div class="k">ขนาดฟลีท</div><div class="v" id="Cc_units">10 คัน</div></div>
+          <div><div class="k">รุ่นที่เสนอ</div><div class="v" id="Cc_model">Dongfeng KL 6x4</div></div>
+          <div><div class="k">จุดคุ้มทุน</div><div class="v" id="Cc_pb">— ปี</div></div>
+          <div><div class="k">วันที่</div><div class="v" id="Cc_date">—</div></div>
+        </div>
+      </div>
+      <div class="docbody">
+        <div class="rsec">
+          <div class="kick">Executive Summary</div>
+          <h3>ภาพรวมผลตอบแทน</h3>
+          <p id="Cexec">—</p>
+          <div class="headline">
+            <div class="hc green"><div class="hv" id="Ch_year">฿0</div><div class="hl">ประหยัดต่อปี (ทั้งฟลีท)</div></div>
+            <div class="hc blue"><div class="hv" id="Ch_pb">0 ปี</div><div class="hl">ระยะเวลาคืนทุน</div></div>
+            <div class="hc"><div class="hv" id="Ch_life">฿0</div><div class="hl">กำไรสุทธิ 8 ปี</div></div>
+          </div>
+        </div>
+        <div class="rsec">
+          <div class="kick">Cost Comparison</div>
+          <h3>เปรียบเทียบต้นทุนเดินรถต่อปี</h3>
+          <p>คำนวณจากการใช้งานจริง: <b id="Cusage">—</b></p>
+          <table style="margin-top:6px">
+            <thead><tr><th>รายการ (ทั้งฟลีท/ปี)</th><th class="num">รถดีเซล</th><th class="num">Dongfeng EV</th><th class="num">ประหยัด</th></tr></thead>
+            <tbody>
+              <tr><td>ค่าพลังงาน</td><td class="num" id="Cr_de">–</td><td class="num" id="Cr_ee">–</td><td class="num" id="Cr_se">–</td></tr>
+              <tr><td>ค่าซ่อมบำรุง</td><td class="num" id="Cr_dm">–</td><td class="num" id="Cr_em">–</td><td class="num" id="Cr_sm">–</td></tr>
+              <tr class="total"><td>รวม/ปี</td><td class="num" id="Cr_dt">–</td><td class="num" id="Cr_et">–</td><td class="num pos" id="Cr_st">–</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rsec">
+          <div class="kick">8-Year Projection</div>
+          <h3>กระแสประหยัดสะสม</h3>
+          <p>แท่งแสดงกำไรสุทธิสะสม ปีที่เป็นสีเขียวคือปีที่คืนทุน</p>
+          <div id="Cproj" style="margin-top:10px"></div>
+        </div>
+        <div class="rsec">
+          <div class="kick">Vehicle & Warranty</div>
+          <h3>สเปกและการรับประกัน</h3>
+          <div class="speclist" id="Cspecs"></div>
+        </div>
+        <div class="rsec" style="margin-bottom:0">
+          <div class="kick">Next Steps</div>
+          <h3>ขั้นตอนถัดไป</h3>
+          <ul class="steps">
+            <li><b>ทดลองใช้จริงบนเส้นทางของคุณ</b><small>นำรถวิ่งงานจริง 3–7 วัน พร้อมรายงานผลประหยัดจริง</small></li>
+            <li><b>ยืนยันแพ็กเกจการเงิน</b><small>เลือกเงื่อนไขผ่อน/ดาวน์/ประกัน ที่เหมาะกับกระแสเงินสด</small></li>
+            <li><b>วางแผนระบบชาร์จที่ depot</b><small>ทีมงานประเมินและออกแบบจุดชาร์จให้</small></li>
+            <li><b>ส่งมอบและฝึกอบรม</b><small>ส่งมอบรถ ติดตั้งแอป MarsGo และอบรมทีม</small></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="lg">China Trucks (Thailand) Co., Ltd.</div>
+  Dongfeng EV Commercial Trucks · ตัวแทนจำหน่ายอย่างเป็นทางการแต่เพียงผู้เดียวในไทย<br>
+  349 อาคารเอสเจ อินฟินิท วัน ชั้น 19 ถ.วิภาวดีรังสิต จตุจักร กรุงเทพฯ 10900 · โทร 092-268-8999 · info@chinatrucks.co.th<br>
+  <span style="font-size:12px;color:#6e6e73">รับประกันมอเตอร์ 5 ปี/200,000 กม. · แบตเตอรี่ 8 ปี/1,000,000 กม. · ตัวเลขทางการเงินบางส่วนเป็นค่าตัวอย่างเพื่อการนำเสนอ</span>
+</footer>
+
+<script>
+  /* ----- tabs / navigation ----- */
+  function goTab(tab){
+    document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    const p=document.getElementById('panel-'+tab); if(p)p.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.querySelectorAll('[data-tab]').forEach(b=>{
+    b.addEventListener('click',()=>goTab(b.dataset.tab));
+  });
+  const baht=n=>'฿'+Math.round(n).toLocaleString('en-US');
+
+  /* ======= TCO ======= */
+  (function(){
+    const $=id=>document.getElementById(id);
+    $('Amodel').addEventListener('change',e=>{
+      const [p,,kwh]=e.target.value.split('|');
+      $('AevPrice').value=p; $('AevKmKwh').value=kwh; calc();
+    });
+    function calc(){
+      const evPrice=+$('AevPrice').value,dieselPrice=+$('AdieselPrice').value;
+      const kmDay=+$('AkmDay').value,daysYr=+$('AdaysYr').value;
+      const dCost=+$('AdieselCost').value,dKmL=+$('AdieselKmL').value;
+      const eCost=+$('AelecCost').value,evKmKwh=+$('AevKmKwh').value;
+      const dMaint=+$('AdieselMaint').value,evMaint=+$('AevMaint').value,years=+$('Ayears').value;
+      const kmYr=kmDay*daysYr;
+      const dEnergy=dKmL>0?dCost/dKmL:0, eEnergy=evKmKwh>0?eCost/evKmKwh:0;
+      const dTot=dEnergy+dMaint, eTot=eEnergy+evMaint, save=dTot-eTot;
+      const yrSave=save*kmYr, moSave=yrSave/12, premium=evPrice-dieselPrice;
+      const pb=yrSave>0?premium/yrSave:0, life=yrSave*years, net=life-premium;
+      $('AnetSave').textContent=baht(net);
+      $('AnetSub').textContent=`ประหยัด ${baht(life)} ตลอด ${years} ปี หักส่วนต่างราคารถ ${baht(premium)}`;
+      $('Apayback').textContent=pb>0?pb.toFixed(1)+' ปี':'—';
+      $('AyrSave').textContent=baht(yrSave); $('AmoSave').textContent=baht(moSave); $('Apremium').textContent=baht(premium);
+      $('AdieselPerKm').textContent='฿'+dTot.toFixed(2); $('AevPerKm').textContent='฿'+eTot.toFixed(2);
+      const mx=Math.max(dTot,eTot,.01);
+      $('AbarDiesel').style.width=(dTot/mx*100)+'%'; $('AbarEv').style.width=(eTot/mx*100)+'%';
+      $('At_de').textContent='฿'+dEnergy.toFixed(2);$('At_ee').textContent='฿'+eEnergy.toFixed(2);$('At_ed').textContent='฿'+(dEnergy-eEnergy).toFixed(2);
+      $('At_dm').textContent='฿'+dMaint.toFixed(2);$('At_em').textContent='฿'+evMaint.toFixed(2);$('At_md').textContent='฿'+(dMaint-evMaint).toFixed(2);
+      $('At_dt').textContent='฿'+dTot.toFixed(2);$('At_et').textContent='฿'+eTot.toFixed(2);$('At_td').textContent='฿'+save.toFixed(2);
+      $('At_dy').textContent=baht(dTot*kmYr);$('At_ey').textContent=baht(eTot*kmYr);$('At_yd').textContent=baht(yrSave);
+      $('AkmYr').textContent=`ระยะวิ่งรวม ${kmYr.toLocaleString('en-US')} กม./ปี`;
+    }
+    document.querySelectorAll('#panel-tco input').forEach(el=>el.addEventListener('input',calc));
+    calc();
+  })();
+
+  /* ======= FINANCING ======= */
+  (function(){
+    const $=id=>document.getElementById(id);
+    ['Bdown','Bterm','Brate'].forEach(id=>$(id).addEventListener('input',()=>{
+      $('BdownV').textContent=$('Bdown').value+'%';
+      $('BtermV').textContent=$('Bterm').value;
+      $('BrateV').textContent=(+$('Brate').value).toFixed(1)+'%';
+      calc();
+    }));
+    function calc(){
+      const price=+$('BfModel').value, units=Math.max(1,+$('Bunits').value);
+      const downPct=+$('Bdown').value/100, term=+$('Bterm').value, rate=+$('Brate').value/100, fuelSave=+$('BfuelSave').value;
+      const total=price*units, downAmt=total*downPct, financed=total-downAmt;
+      const interest=financed*rate*(term/12), totalPay=financed+interest, monthly=totalPay/term;
+      const netM=monthly-(fuelSave*units);
+      $('BdownAmt').textContent=baht(downAmt);$('Bfinanced').textContent=baht(financed);
+      $('Binterest').textContent=baht(interest);$('BtotalPay').textContent=baht(totalPay);
+      $('Bmonthly').textContent=baht(monthly);$('BmonthlySub').textContent=`สำหรับรถ ${units} คัน · ผ่อน ${term} เดือน`;
+      $('BnetMonthly').textContent=(netM<=0?'ประหยัดสุทธิ ':'')+baht(Math.abs(netM));
+      $('BnetNote').textContent=netM<=0?'เงินประหยัดค่าน้ำมันมากกว่าค่างวด — ยิ่งวิ่งยิ่งได้เปรียบ':`ค่างวด ${baht(monthly)} − ประหยัดน้ำมัน ${baht(fuelSave*units)}`;
+    }
+    $('BfModel').addEventListener('change',calc);$('Bunits').addEventListener('input',calc);$('BfuelSave').addEventListener('input',calc);
+    calc();
+  })();
+
+  /* ======= ROI ======= */
+  (function(){
+    const $=id=>document.getElementById(id);
+    const M=n=>'฿'+(n/1000000).toFixed(2)+'M';
+    const DIESEL_PRICE=2700000,DIESEL_MAINT=1.8,EV_MAINT=0.7,EV_KMKWH=1.33,YEARS=8;
+    function calc(){
+      const [evPrice,kwh]=$('Cmodel').value.split('|').map(Number);
+      const units=Math.max(1,+$('Cunits').value);
+      const kmDay=+$('CkmDay').value,daysYr=+$('CdaysYr').value;
+      const dCost=+$('CdCost').value,dKmL=+$('CdKmL').value,eCost=+$('CeCost').value;
+      const kmF=kmDay*daysYr*units;
+      const dEn=(dKmL>0?dCost/dKmL:0)*kmF, eEn=(eCost/EV_KMKWH)*kmF;
+      const dMa=DIESEL_MAINT*kmF, eMa=EV_MAINT*kmF;
+      const dT=dEn+dMa, eT=eEn+eMa, saveYr=dT-eT;
+      const premium=(evPrice-DIESEL_PRICE)*units, pb=saveYr>0?premium/saveYr:0, life=saveYr*YEARS-premium;
+      const modelName=kwh==210?'Dongfeng KR 210 EV':'Dongfeng KL 6x4 ('+kwh+' kWh)';
+      $('Cc_cust').textContent=$('Ccust').value;
+      $('Cc_units').textContent=units+' คัน';
+      $('Cc_model').textContent=kwh==210?'Dongfeng KR 210':'Dongfeng KL 6x4';
+      $('Cc_pb').textContent=pb>0?pb.toFixed(1)+' ปี':'—';
+      $('Cc_date').textContent=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'short',day:'numeric'});
+      $('Cexec').innerHTML=`การเปลี่ยนฟลีท <b>${units} คัน</b> มาใช้ <b>${modelName}</b> ช่วยลดต้นทุนเดินรถได้ประมาณ <b style="color:var(--green)">${baht(saveYr)} ต่อปี</b> ด้วยส่วนต่างเงินลงทุน ${baht(premium)} คืนทุนภายใน <b>${pb>0?pb.toFixed(1):'—'} ปี</b> และสร้างกำไรสุทธิราว <b style="color:var(--green)">${baht(life)}</b> ตลอด 8 ปี`;
+      $('Ch_year').textContent=M(saveYr);$('Ch_pb').textContent=pb>0?pb.toFixed(1)+' ปี':'—';$('Ch_life').textContent=M(life);
+      $('Cusage').textContent=`${units} คัน × ${kmDay} กม./วัน × ${daysYr} วัน = ${kmF.toLocaleString('en-US')} กม./ปี`;
+      $('Cr_de').textContent=baht(dEn);$('Cr_ee').textContent=baht(eEn);$('Cr_se').textContent=baht(dEn-eEn);
+      $('Cr_dm').textContent=baht(dMa);$('Cr_em').textContent=baht(eMa);$('Cr_sm').textContent=baht(dMa-eMa);
+      $('Cr_dt').textContent=baht(dT);$('Cr_et').textContent=baht(eT);$('Cr_st').textContent=baht(saveYr);
+      let html='',mx=Math.max(premium,Math.abs(saveYr*YEARS-premium),1);
+      for(let y=1;y<=YEARS;y++){const cum=saveYr*y-premium,pos=cum>=0,w=Math.max(6,Math.abs(cum)/mx*100);
+        html+=`<div class="proj-row"><div class="yl">ปีที่ ${y}</div><div class="track"><div class="fill ${pos?'':'neg'}" style="width:${w}%">${pos?'+':''}${baht(cum)}</div></div></div>`;}
+      $('Cproj').innerHTML=html;
+      const pw=kwh==210?'160 kW / 1,100 Nm':'450 kW / 3,100 Nm', rg=kwh==210?'~250 กม./ชาร์จ':'200–250 กม./ชาร์จ';
+      $('Cspecs').innerHTML=`
+        <div class="r"><span>รุ่น</span><span>${modelName}</span></div>
+        <div class="r"><span>มอเตอร์</span><span>${pw}</span></div>
+        <div class="r"><span>แบตเตอรี่</span><span>CATL LFP ${kwh} kWh</span></div>
+        <div class="r"><span>ระยะวิ่ง</span><span>${rg}</span></div>
+        <div class="r"><span>รับประกันแบต</span><span>8 ปี / 1,000,000 กม.</span></div>
+        <div class="r"><span>รับประกันมอเตอร์</span><span>5 ปี / 200,000 กม.</span></div>
+        <div class="r"><span>ราคาต่อคัน</span><span>${baht(evPrice)}</span></div>
+        <div class="r"><span>ระบบบริหารฟลีท</span><span>MarsGo App</span></div>`;
+    }
+    document.querySelectorAll('#panel-roi .roi-ctrl input,#panel-roi .roi-ctrl select').forEach(el=>el.addEventListener('input',calc));
+    $('CprintBtn').addEventListener('click',()=>{
+      document.body.classList.add('print-roi');
+      window.print();
+      setTimeout(()=>document.body.classList.remove('print-roi'),500);
+    });
+    calc();
+  })();
+</script>
+</body>
+</html>
